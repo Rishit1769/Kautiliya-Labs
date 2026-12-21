@@ -2,7 +2,7 @@
 
 - **Document ID:** KL-P01-OQ
 - **Version:** 1.0
-- **Status:** Open research register — awaiting owner direction / P02 validation
+- **Status:** Open research register updated after owner approval
 - **Research date:** 2026-12-21
 - **Objective:** Track unresolved questions and assumptions that require artifacts, owner decisions or future experiments.
 - **Methodology:** Consolidated from all P01 milestones; classified by required resolution path; no invented answers.
@@ -38,3 +38,22 @@
 Missing historical details (base model, dataset composition, LoRA rank/targets,
 training time, schedules, checkpoint selection, contamination findings) are
 marked Unknown in `HISTORICAL_EXPERIMENT_REVIEW.md`.
+
+
+## Closure update after owner approval (2026-12-21)
+
+- **OQ-02 (model selection):** resolved as defer final selection until P02
+  baseline measurements; include base/instruct variants (P01-D01).
+- **OQ-03 (size optimality):** size constraint approved (P01-D05: ~1.5B target,
+  2B ceiling); empirical optimality still to be tested in P02.
+- **OQ-04/OQ-05/OQ-06 (GB10 compatibility/throughput):** remain open; addressed
+  in P02 Gate A, not executed during P01.
+- **OQ-07/OQ-08/OQ-14 (licenses, mixture, teacher terms):** mandatory audit
+  conditions approved (P01-D03); remain open until Gate D.
+- **OQ-09/OQ-10 (private suite/thresholds):** framework and 12 amendments
+  approved (P01-D04); suite and numerical thresholds remain to be proposed and
+  approved before fine-tuning.
+- **OQ-15 (P02 scope):** planning direction approved with Gates A–E (P01-D06);
+  execution still requires explicit owner authorization. P02 NOT STARTED.
+- OQ-01 (historical artifacts), OQ-11 (unverified 2026 models), OQ-12 (context
+  discrepancy), OQ-13 (effective vs advertised context) remain open.

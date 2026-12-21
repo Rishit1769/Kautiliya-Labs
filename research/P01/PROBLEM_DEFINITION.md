@@ -2,7 +2,7 @@
 
 - **Document ID:** KL-P01-01
 - **Version:** 1.0
-- **Status:** Draft research basis — awaiting owner approval
+- **Status:** Owner-approved phase basis — completed research
 - **Research date:** 2026-12-21
 - **Objective:** Define the research problem, boundary conditions, hypotheses and methodology for a specialized small coding model.
 - **Methodology:** Structured research protocol combining primary-source review, official model/dataset card verification, analytical reasoning, historical artifact audit and weighted decision analysis.

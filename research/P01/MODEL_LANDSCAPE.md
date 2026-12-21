@@ -2,7 +2,7 @@
 
 - **Document ID:** KL-P01-03
 - **Version:** 1.0
-- **Status:** Verified candidate landscape — proposed recommendations awaiting owner approval
+- **Status:** Owner-approved candidate landscape (P01-D01 APPROVED WITH AMENDMENTS)
 - **Research date:** 2026-12-21
 - **Objective:** Identify and compare open-weight models around 0.5B–2B suitable for coding specialization (3B as comparison).
 - **Methodology:** Official Hugging Face model cards/APIs, technical reports and launch blogs retrieved 2026-12-21; specs cross-checked; vendor benchmarks flagged and not independently reproduced. Full details in `MODEL_COMPARISON.csv` and `REFERENCES.md`.
@@ -72,3 +72,17 @@ in `DECISION_MATRIX.md`; they are **judgment scores, not measured results**.
 Top shortlist: **Qwen2.5-Coder-1.5B-Instruct > Qwen3-1.7B > Yi-Coder-1.5B-Chat**;
 **SmolLM3-3B** and **Qwen3.5-2B** as evaluation references/conditional options.
 Final selection requires P02 compatibility/benchmark pilots and owner approval.
+
+
+## Owner-approved amendments — P01-D01 (2026-12-21)
+
+- Retain the researched candidate shortlist and evaluate relevant pretrained
+  base and instruction-tuned variants.
+- Include Qwen2.5-Coder-1.5B **base and instruct** variants in the candidate
+  evaluation plan.
+- Compare competing candidates using a standardized evaluation framework.
+- Defer final foundation-model selection until baseline measurements are available.
+- No foundation model is finalized during P01. Literature-based rankings above
+  are subjective judgments, not experimentally measured performance.
+- Any model exceeding the preferred 2B parameter limit requires separate
+  justification and owner approval before becoming a primary candidate.

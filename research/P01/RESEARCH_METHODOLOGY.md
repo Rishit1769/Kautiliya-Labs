@@ -2,7 +2,7 @@
 
 - **Document ID:** KL-P01-01M
 - **Version:** 1.0
-- **Status:** Approved as research methodology (operational standard for P01; not a technical model decision)
+- **Status:** Approved research methodology standard — owner-approved P01 closure
 - **Research date:** 2026-12-21
 - **Objective:** Establish a repeatable, auditable method for P01 research and later phases.
 - **Methodology:** Evidence hierarchy, verification workflow, uncertainty handling, decision protocol, reproducibility checklist.
@@ -55,9 +55,9 @@ No measured performance claim is made from analytical estimates.
 
 For each proposed decision record: ID, problem, options, evidence, advantages,
 disadvantages, risks, recommendation, confidence, required validation and
-approval status (`PROPOSED — AWAITING OWNER APPROVAL`). Owner approval is
-required before model selection, dataset acquisition, training, installation or
-publication.
+approval status. Owner approval is required before model selection, dataset
+acquisition, training, installation or publication. (For P01, P01-D01–D06 were
+owner-approved with amendments on 2026-12-21; see `DECISION_MATRIX.md`.)
 
 ## 6. Inclusion/exclusion and quality gates
 

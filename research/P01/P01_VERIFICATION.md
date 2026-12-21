@@ -2,7 +2,7 @@
 
 - **Document ID:** KL-P01-VER
 - **Version:** 1.0
-- **Status:** Verification complete — awaiting owner approval
+- **Status:** Closure verification complete — owner-approved research phase
 - **Research date:** 2026-12-21
 - **Objective:** Independently review completeness, source validity, internal consistency, traceability, scope compliance, security/privacy compliance and absence of fabricated claims.
 - **Methodology:** Artifact checklist audit, CSV structural validation, re-check of cross-document numbers/specs, security denylist/secret scan, repository diff review, automated infrastructure/compliance initial suite, Git state verification.
@@ -66,4 +66,42 @@ phase. All research deliverables are committed locally on `phase/P01` for owner
 review. Technical research completion does **not** constitute owner approval of
 recommendations or authorization for P02.
 
-**KL-P01: VERIFIED — AWAITING OWNER APPROVAL**
+**KL-P01: APPROVED — COMPLETED (local closure; remote publication verified separately from MacBook)**
+
+
+## Owner approval and closure verification pass (2026-12-21)
+
+**Owner approval:** all six decisions P01-D01–P01-D06 approved with recorded
+amendments (see `docs/DECISIONS.md`, `DECISION_MATRIX.md`). P01-D06 approves
+P02 planning direction only; P02 is NOT STARTED and no gate is executed.
+
+**Fresh closure checks:**
+- 19/19 expected P01 research deliverables present; no extra/missing files.
+- 40/40 registered references traceable and cited; every reference ID R1–R40
+  present once and cross-document citation IDs all resolve to the register.
+- 36 arXiv identifiers returned HTTP 200 at `https://arxiv.org/abs/<id>` on
+  2026-12-21; official model/dataset cards and blogs were retrieved during the
+  research pass. Limitation: full-text/claim-level replication was not performed;
+  vendor-reported benchmark numbers remain vendor-reported and un-reproduced.
+- Consequential model specs (parameter counts, context, licenses, base vs
+  instruct distinctions) retain source mappings R15–R25; context discrepancy for
+  Qwen3-1.7B and actual parameter counts >2B flagged; no unsupported upgrades to
+  "verified measurements".
+- Analytical memory table internally consistent: BF16 weights ≈2P bytes;
+  full AdamW state ≈16P bytes; table values for 0.5B/1B/1.5B/2B/3B match formula
+  (rounded); estimates remain analytical, not measured.
+- Historical Kautiliya scores remain explicitly UNVERIFIED and unknown fields
+  remain Unknown.
+- Approved decision amendments consistently recorded in DECISIONS.md,
+  DECISION_MATRIX.md, RESEARCH_SYNTHESIS.md, MODEL_LANDSCAPE.md,
+  DATASET_RESEARCH.md, TRAINING_METHODOLOGIES.md, EVALUATION_RESEARCH.md,
+  HARDWARE_FEASIBILITY.md, RISK_REGISTER.md, OPEN_QUESTIONS.md, README.md,
+  docs/ROADMAP.md, docs/PROGRESS.md and P01_FINAL_REPORT.md.
+- Fresh regression/security results are recorded in the closure commit/report:
+  KL-SEC-001 11/11, configuration/privacy 22/22, infrastructure E2E 109 checks +
+  2 hygiene PASS, research denylist/secret scan 0 hits.
+- No training, dependency installation, model/dataset download, inference
+  experiment, GPU benchmark, P02 branch/file, push or merge occurred during
+  research/closure preparation. Synchronization/publication steps are performed
+  only from the MacBook after this local closure commit and verified in the
+  final closure report.

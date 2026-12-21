@@ -2,7 +2,7 @@
 
 - **Document ID:** KL-P01-RISK
 - **Version:** 1.0
-- **Status:** Research risk assessment — no mitigations executed yet
+- **Status:** Research risk assessment — updated for owner-approved closure (risks remain open)
 - **Research date:** 2026-12-21
 - **Objective:** Identify and classify technical, legal/licensing and research risks with mitigations/owners.
 - **Methodology:** Evidence review across P01 docs; likelihood/impact H/M/L; no fabricated risk measurements.
@@ -35,3 +35,12 @@
 - **Phi-4-mini:** MIT code/weights; synthetic data provenance terms should be reviewed.
 - **Magicoder/CodeFeedback/CodeContests/APPS:** dataset card licenses are not the whole story (teacher/upstream terms); APPS data CC BY-SA 3.0 (share-alike), CodeContests CC BY 4.0, Magicoder MIT metadata + OpenAI policy, CodeFeedback Apache-2.0 + OpenAI subset caveat.
 - **The Stack v2:** mixed permissive/no-license files, original licenses apply, gated Software Heritage terms; high legal/ops risk.
+
+
+## Owner approval note (2026-12-21)
+
+Risks above remain open and are not resolved by research approval. P01-D01–D06
+approve the research direction and planning gates only; Hardware/kernel
+compatibility, dataset/license audits, private evaluation construction,
+historical artifact recovery and statistical gate definition must still be
+validated in P02 Gates A–E before any training. KL-SEC-001 remains mandatory.

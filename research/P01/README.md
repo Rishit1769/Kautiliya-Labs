@@ -2,7 +2,7 @@
 
 - **Document ID:** KL-P01-README
 - **Version:** 1.0
-- **Status:** Complete for owner review — research only
+- **Status:** Owner-approved and closed — research completed (2026-12-21)
 - **Research date:** 2026-12-21
 - **Branch:** `phase/P01` (baseline `2aa85c9`, tag `kl-p00-complete`; first commit `37593e7` registers KL-SEC-001)
 
@@ -36,7 +36,7 @@ treated as unverified references because original artifacts were not found.
 | `RESEARCH_SYNTHESIS.md`, `DECISION_MATRIX.md`, `RISK_REGISTER.md`, `OPEN_QUESTIONS.md` | P01.09 |
 | `P01_VERIFICATION.md`, `P01_FINAL_REPORT.md` | P01.10 |
 
-## Headline recommendations (PROPOSED — AWAITING OWNER APPROVAL)
+## Headline recommendations (OWNER-APPROVED 2026-12-21 — WITH AMENDMENTS)
 
 1. **Base-model shortlist:** Qwen2.5-Coder-1.5B-Instruct (primary), Qwen3-1.7B
    (secondary), Yi-Coder-1.5B-Chat (code-focused alternative), with SmolLM3-3B /
@@ -64,3 +64,12 @@ cards and arXiv/paper pages where retrieved. Vendor benchmark numbers are
 self-reported and not independently reproduced. No historical experiment
 artifacts were available in the repository; all historical interpretations are
 explicitly labeled.
+
+
+## Owner approval (2026-12-21)
+
+All six decisions P01-D01–P01-D06 were explicitly approved by the project owner
+with amendments recorded in `DECISION_MATRIX.md` and `docs/DECISIONS.md`.
+Approval covers research closure only: no foundation model is finalized, no
+training or dataset processing is authorized, and P02 (Gates A–E) is approved
+as planning direction only without execution authorization.

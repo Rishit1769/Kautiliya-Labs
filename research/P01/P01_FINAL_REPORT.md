@@ -2,7 +2,7 @@
 
 - **Document ID:** KL-P01-FINAL
 - **Version:** 1.0
-- **Status:** **KL-P01: VERIFIED — AWAITING OWNER APPROVAL**
+- **Status:** **KL-P01: APPROVED — COMPLETED** (local closure; GitHub publication from MacBook verified separately in closure report)
 - **Research date:** 2026-12-21
 - **Baseline verified:** `main`/`phase/P00` at `2aa85c9596c21f59fff6f06dac8d4fbf88b30dd5`, tag `kl-p00-complete`; research branch `phase/P01` from baseline; KL-SEC-001 policy commit `37593e7`; no push/merge.
 - **Objective / Methodology / Findings / Limitations / References / Open questions:** See linked P01 docs and `REFERENCES.md`.
@@ -31,7 +31,7 @@ occurred. All recommendations are proposals awaiting owner approval.
 | KL-P01.06 | TRAINING_METHODOLOGIES.md | Verified |
 | KL-P01.07 | EVALUATION_RESEARCH.md | Verified |
 | KL-P01.08 | HARDWARE_FEASIBILITY.md | Verified analytical (compatibility unmeasured) |
-| KL-P01.09 | RESEARCH_SYNTHESIS.md, DECISION_MATRIX.md, RISK_REGISTER.md, OPEN_QUESTIONS.md | Verified; decisions PROPOSED |
+| KL-P01.09 | RESEARCH_SYNTHESIS.md, DECISION_MATRIX.md, RISK_REGISTER.md, OPEN_QUESTIONS.md | Verified; six decisions OWNER-APPROVED with amendments |
 | KL-P01.10 | P01_VERIFICATION.md, P01_FINAL_REPORT.md | Verified |
 
 ## 3. Research source inventory
@@ -55,7 +55,7 @@ fabricated papers/results.
   LiveCodeBench time windows, private held-out suites and statistical reporting
   (R26–R34).
 
-## 5. Ranked model candidate shortlist (PROPOSED)
+## 5. Ranked model candidate shortlist (OWNER-APPROVED WITH AMENDMENTS — P01-D01)
 
 1. `Qwen/Qwen2.5-Coder-1.5B-Instruct` (1.54B, Apache-2.0, 32K ctx)
 2. `Qwen/Qwen3-1.7B` (~2.03B actual, Apache-2.0, hybrid thinking; slightly >2B)
@@ -66,7 +66,7 @@ fabricated papers/results.
 Weighted matrix: `DECISION_MATRIX.md`; scores are subjective judgments, not
 measurements. Final selection requires P02 validation and owner approval.
 
-## 6. Training methodology recommendations (PROPOSED)
+## 6. Training methodology recommendations (OWNER-APPROVED — P01-D02, direction only)
 
 Primary: **LoRA SFT** (BF16 frozen base, validation-selected rank/targets/LR,
 curated code+retention data). Secondary: **DoRA** (or rank-stabilized LoRA);
@@ -74,7 +74,7 @@ curated code+retention data). Secondary: **DoRA** (or rank-stabilized LoRA);
 control: unmodified base; full SFT if feasible. Defer: continued pretraining,
 distillation, DPO, RLVR/GRPO, multi-stage curricula. Reject initially: RLHF/PPO.
 
-## 7. Dataset recommendations (PROPOSED; no downloads)
+## 7. Dataset recommendations (OWNER-APPROVED WITH AMENDMENTS — P01-D03; no downloads)
 
 Audit licenses/provenance and decontaminate; use permissive code instruction
 data (Magicoder-OSS-Instruct-75K, CodeFeedback-Filtered-Instruction) plus custom
@@ -84,7 +84,7 @@ private held-out suite. The Stack v2/continued pretraining is out of initial
 scope; APPS/CodeContests considered reference/optional after contamination review.
 Dataset rows and license caveats: `DATASET_COMPARISON.csv`, `DATASET_RESEARCH.md`.
 
-## 8. Evaluation framework recommendations (PROPOSED)
+## 8. Evaluation framework recommendations (OWNER-APPROVED WITH AMENDMENTS — P01-D04)
 
 Tier A public (EvalPlus HumanEval+/MBPP+, LiveCodeBench cutoff-filtered,
 BigCodeBench subset, MultiPL-E subset, CRUXEval, DS-1000 subset); Tier B private
@@ -113,12 +113,22 @@ inference: selection/practical rose while combined fell for retraining, showing
 per-suite gates are essential; small samples require CIs. All config/dataset/
 LoRA/layer-selection/schedule details are Unknown, not invented.
 
-## 11. Proposed research decisions
+## 11. Owner-approved research decisions (2026-12-21)
 
-P01-D01 base shortlist; P01-D02 LoRA primary training; P01-D03 data strategy and
-decontamination; P01-D04 evaluation framework/thresholds; P01-D05 retain 1.5B
-target pending measurement; P01-D06 proposed P02 scope. All are **PROPOSED —
-AWAITING OWNER APPROVAL** (see `DECISION_MATRIX.md`).
+P01-D01 (APPROVED WITH AMENDMENTS): candidate shortlist with base/instruct
+    comparison; include Qwen2.5-Coder-1.5B base and instruct; defer final
+    selection until baseline measurements. P01-D02 (APPROVED): BF16 LoRA primary
+    methodology with frozen base, ablation protocol and base control; direction
+    only, no training authorization. P01-D03 (APPROVED WITH AMENDMENTS):
+    license-audited dataset strategy with mandatory provenance/teacher-term/
+    contamination conditions; ~20% retention mix is hypothesis; no downloads.
+    P01-D04 (APPROVED WITH AMENDMENTS): four-tier framework plus 12 mandatory
+    evaluation amendments; provisional ≥5 pp/≤2 pp targets are not standalone
+    release gates; final thresholds/tests/sample sizes require separate approval.
+    P01-D05 (APPROVED): ~1.5B target, 2B preferred ceiling; larger only as
+    references unless separately approved. P01-D06 (APPROVED WITH AMENDMENTS):
+    sequential P02 Gates A–E as planning direction only; P02 NOT STARTED and not
+    authorized. Full records: `docs/DECISIONS.md`, `DECISION_MATRIX.md`.
 
 ## 12. Technical and licensing risks
 
@@ -183,12 +193,23 @@ original Kautiliya experiment artifacts; unverified GB10 ARM64/CUDA13 ML stack;
 no measured training throughput; no private suite yet; vendor-reported model
 benchmarks not reproduced; dataset licensing/provenance needs audit.
 
-## 20. Recommended KL-P02 scope (PROPOSED, requires owner approval)
+## 20. Approved KL-P02 planning scope (P01-D06 — planning only; execution NOT authorized)
 
-Environment compatibility validation (approved dependency install into remote
-`.venv`, smoke tests/micro-benchmarks), finalize candidate shortlist and baseline
-public/private evaluation harness, license/decontamination pipeline setup and
-baseline evaluation only; model fine-tuning only after these gates and explicit
-owner approval. Do not begin P02 now.
+Gates A–E (environment compatibility; evaluation infrastructure; candidate
+baseline evaluation; dataset feasibility/preparation planning; readiness review)
+are approved as planning direction only. P02 execution and every gate remain
+unauthorized until explicit owner authorization. Do not begin P02 now.
 
-**Final status: KL-P01: VERIFIED — AWAITING OWNER APPROVAL.**
+**Final status: KL-P01: APPROVED — COMPLETED** (owner-approved 2026-12-21; GitHub publication from the MacBook is performed after local closure and verified in the final closure report).
+
+
+## Closure addendum (2026-12-21)
+
+The owner approved all six amended research decisions (P01-D01–P01-D06) and
+authorized P01 closure, secure synchronization, MacBook fast-forward merge,
+annotated tag `kl-p01-complete`, and publication of `main` + tag from the
+MacBook only. P01-D01–D06 are registered in `docs/DECISIONS.md` and
+`DECISION_MATRIX.md`; `docs/PROGRESS.md` and `docs/ROADMAP.md` are reconciled.
+P02 remains **NOT STARTED — AWAITING EXECUTION AUTHORIZATION**. Verified
+remote publication details are recorded in the final closure report; public
+docs do not claim publication before it occurs.

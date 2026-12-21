@@ -2,7 +2,7 @@
 
 - **Document ID:** KL-P01-08
 - **Version:** 1.0
-- **Status:** Analytical feasibility only — NOT measured on GB10
+- **Status:** Analytical feasibility only — NOT measured; P01-D05 size constraint APPROVED
 - **Research date:** 2026-12-21
 - **Objective:** Assess GB10 suitability for 0.5B–3B coding-model experimentation using verified P00 hardware data and official framework/model docs.
 - **Methodology:** Use verified P00 audit values (`docs/infrastructure/GB10_AUDIT.md`), published model configs/architecture (layers, hidden size, GQA) and standard analytical memory formulas. No dependency installation, kernel test, training or GPU benchmark performed.
@@ -92,3 +92,14 @@ values are Unknown until measured.
 
 P00 audit (`docs/infrastructure/GB10_AUDIT.md`); model cards R15–R25; LoRA/QLoRA/
 DoRA R7–R9; FlashAttention R6; GQA R4; Tülu 3 R14.
+
+
+## Owner-approved context — P01-D05 / P01-D06 (2026-12-21)
+
+The preferred size constraint is approved: primary target ~1.5B parameters,
+preferred upper limit 2B; larger models may be investigated only as comparison
+references, and any primary candidate above 2B requires separate owner approval.
+Final selection must consider measured performance, computational requirements,
+inference efficiency and licensing. Analytical estimates in this document remain
+**unmeasured**; compatibility/throughput validation is deferred to P02 Gate A,
+whose planning direction is approved but whose execution is **not authorized**.

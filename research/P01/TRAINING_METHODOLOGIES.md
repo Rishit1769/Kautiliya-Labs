@@ -2,7 +2,7 @@
 
 - **Document ID:** KL-P01-06
 - **Version:** 1.0
-- **Status:** Comparative analysis and proposed recommendation — awaiting owner approval
+- **Status:** Owner-approved methodology direction (P01-D02 APPROVED) — not training authorization
 - **Research date:** 2026-12-21
 - **Objective:** Compare candidate training methodologies for a ~1.5B code-specialized model and recommend primary/secondary/control/deferred/rejected options with evidence.
 - **Methodology:** Literature evidence (R7–R14, R15–R25, R35–R38) + analytical resource reasoning + decision matrix. No experiments run.
@@ -24,7 +24,7 @@
 | RLHF/PPO | InstructGPT [R10] | Preference alignment | Reward model + RL infra | Very high | Very high | Complex | High | **Reject** for initial small-model work |
 | RLVR/GRPO | DeepSeekMath/R1 [R12,R13] | Verifiable rewards improve reasoning/code | Policy optimization + execution sandbox | High | High | vLLM/TRL/verifier infra on ARM64 unverified; **needs verifiable tests** | Medium-high | Defer to later phase after solid SFT+eval harness |
 
-## Recommendation (PROPOSED — AWAITING OWNER APPROVAL)
+## Recommendation (OWNER-APPROVED — P01-D02, methodology direction only)
 
 - **Primary:** LoRA SFT on curated, decontaminated, execution/quality-checked
   code instruction mixture + general retention mix, with BF16 base weights if
@@ -56,3 +56,17 @@ promising but require a verified sandbox and are therefore deferred.
 - Establish retention and private held-out baselines.
 - Run controlled LoRA vs base, with fixed data/eval/seeds; report effect sizes/CIs.
 - Check license/provenance of instruction data and teacher outputs.
+
+
+## Owner approval — P01-D02 (2026-12-21)
+
+**Status: APPROVED.** BF16 LoRA supervised fine-tuning is approved as the
+primary candidate methodology with frozen pretrained foundation weights,
+controlled ablations for LoRA rank, target modules, learning rate and other
+consequential hyperparameters, and the unmodified foundation model as mandatory
+experimental control. DoRA or rank-stabilized LoRA are secondary candidates;
+QLoRA is a conditional fallback after compatibility validation; full-parameter
+SFT is an optional comparison only if separately justified and authorized.
+Continued pretraining, knowledge distillation, DPO, RLVR/GRPO and multi-stage
+training curricula are deferred. This decides methodology direction only; it
+does not authorize training execution.

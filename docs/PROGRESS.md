@@ -1,6 +1,44 @@
-# Progress — KL-P00
+# Progress — Kautiliya Labs (KL-P00 · KL-P01)
 
 Last updated: 2026-12-21
+
+## KL-P01 — Owner-Approved Research Phase Closure
+
+**Phase status: KL-P01: APPROVED — COMPLETED** (owner-approved 2026-12-21;
+local closure prepared; GitHub publication performed only from the MacBook and
+verified in the final closure report).
+
+| Milestone | Description | Status |
+|---|---|---|
+| KL-P01.01 | Research methodology and problem definition | Verified |
+| KL-P01.02 | Comprehensive scientific literature review | Verified |
+| KL-P01.03 | Existing model landscape analysis | Verified |
+| KL-P01.04 | Historical Kautiliya experiment analysis | Verified (historical scores explicitly unverified) |
+| KL-P01.05 | Dataset research and data strategy | Verified |
+| KL-P01.06 | Training methodology comparative analysis | Verified |
+| KL-P01.07 | Evaluation and benchmark research framework | Verified |
+| KL-P01.08 | Preliminary hardware feasibility research | Verified (analytical only; no GB10 measurements) |
+| KL-P01.09 | Research synthesis and recommendations | Verified |
+| KL-P01.10 | Independent research audit and phase verification | Verified |
+
+Owner-approved decisions on 2026-12-21:
+- P01-D01 — Candidate shortlist with base/instruct comparison: **APPROVED WITH AMENDMENTS**
+- P01-D02 — BF16 LoRA primary methodology: **APPROVED** (direction only; no training authorization)
+- P01-D03 — License-audited dataset strategy: **APPROVED WITH AMENDMENTS** (no downloads/processing)
+- P01-D04 — Evaluation framework with stricter gates: **APPROVED WITH AMENDMENTS**
+- P01-D05 — Preferred model size constraint (~1.5B, max 2B): **APPROVED**
+- P01-D06 — Sequential P02 validation scope (Gates A–E): **APPROVED WITH AMENDMENTS — planning only; P02 NOT authorized**
+
+Closure verification and synchronization/publication details:
+`research/P01/P01_VERIFICATION.md`, `research/P01/P01_FINAL_REPORT.md`. Fresh closure checks: 19/19 deliverables,
+40/40 references traceable (36 arXiv URLs HTTP 200), 0 sensitive hits,
+KL-SEC-001 11/11, config/privacy 22/22, infrastructure E2E 109 checks + hygiene 2/2.
+
+**P02 status: NOT STARTED — AWAITING EXECUTION AUTHORIZATION.** No ML
+dependencies installed, no models/datasets downloaded, no training or model
+inference experiments performed.
+
+---
 
 ## Milestone status
 
@@ -152,7 +190,8 @@ Detailed evidence and commands: `docs/phases/P00/TEST_REPORT.md`.
 
 ## Open blockers / approvals
 
-- None. KL-P00 formally approved and completed. Await further owner instructions;
-  P01 is not authorized.
+- No P00/P01 blockers. KL-P00 approved/completed/published; KL-P01 owner-approved
+  and closed locally with publication from MacBook verified separately.
+- KL-P02 is NOT STARTED and requires explicit execution authorization.
 - Operational note: if SSH ControlMaster sessions expire, owner re-runs
   `./scripts/infra/connect.sh` interactively.

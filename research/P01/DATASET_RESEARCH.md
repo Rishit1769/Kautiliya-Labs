@@ -2,7 +2,7 @@
 
 - **Document ID:** KL-P01-05
 - **Version:** 1.0
-- **Status:** Research and strategy proposal — no datasets downloaded or processed
+- **Status:** Owner-approved data strategy (P01-D03 APPROVED WITH AMENDMENTS) — no data downloaded
 - **Research date:** 2026-12-21
 - **Objective:** Survey code/reasoning datasets, licensing, contamination risks and propose a preliminary data strategy.
 - **Methodology:** Official dataset cards/papers retrieved 2026-12-21; facts recorded in `DATASET_COMPARISON.csv`; no data access/download performed.
@@ -72,3 +72,16 @@
 Contamination, synthetic data homogeneity, teacher-output license restrictions,
 imbalanced language coverage, benchmark overfitting, PII/security leaks in code,
 and evaluation leakage. Mitigations in pipeline above.
+
+
+## Owner-approved amendments — P01-D03 (2026-12-21)
+
+Owner-approved strategy with **mandatory conditions**: audit dataset-level
+licenses; audit underlying source-code licenses and provenance; review
+synthetic-data teacher-model terms and usage restrictions; track redistribution
+and derivative-use restrictions; exclude data with unresolved legal/provenance
+concerns from approved training mixtures; maintain reproducible dataset
+manifests and revision identifiers; keep private evaluation data isolated from
+training pipelines. The ~20% retention-data mixture remains an experimental
+hypothesis, not a finalized configuration. No dataset downloads or processing
+are authorized during P01 closure.

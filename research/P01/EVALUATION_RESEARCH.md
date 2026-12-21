@@ -2,7 +2,7 @@
 
 - **Document ID:** KL-P01-07
 - **Version:** 1.0
-- **Status:** Proposed evaluation framework — awaiting owner approval
+- **Status:** Owner-approved framework (P01-D04 APPROVED WITH AMENDMENTS)
 - **Research date:** 2026-12-21
 - **Objective:** Research benchmarks/metrics and design a reproducible, contamination-aware evaluation framework for sub-2B code models.
 - **Methodology:** Primary benchmark papers/official repos retrieved 2026-12-21; suitability assessed for <2B models; no benchmark code executed.
@@ -66,3 +66,27 @@
   decontamination log; evaluate on private suite to detect public-test overfitting.
 - Pin harness/model/dataset revisions and record hardware/software environment.
 - No benchmark execution in P01; no fabricated scores.
+
+
+## Owner-approved amendments — P01-D04 (2026-12-21)
+
+The four-tier framework (Tier A public benchmarks, Tier B private held-out
+practical tasks, Tier C general capability/instruction retention, Tier D
+efficiency) is retained. **Mandatory amendments:** (1) pin model revisions,
+prompts, tokenizers, generation settings and benchmark versions; (2) establish
+reproducible base-model baselines; (3) use paired base-versus-candidate
+comparisons where appropriate; (4) report confidence intervals/statistical
+uncertainty; (5) predefine statistical tests and significance criteria before
+evaluating trained candidates; (6) report per-benchmark and task-category
+results; (7) prevent aggregates from concealing material per-suite regressions;
+(8) set explicit per-suite regression limits; (9) separate development
+validation, model selection and final held-out testing; (10) prevent repeated
+optimization against the final private test suite; (11) record benchmark
+contamination checks; (12) require reproducibility of material improvements.
+
+Provisional targets retained: ≥5 pp improvement in private practical pass@1 and
+≤2 pp aggregate general-capability retention degradation. These are provisional
+research targets, **not standalone release gates**. Final numerical per-suite
+thresholds, statistical testing procedures, sample sizes and release criteria
+must be proposed and approved before fine-tuning experiments; no additional
+numerical thresholds are invented here.

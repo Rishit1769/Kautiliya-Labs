@@ -2,7 +2,7 @@
 
 - **Document ID:** KL-P01-02
 - **Version:** 1.0
-- **Status:** Research review — awaiting owner review
+- **Status:** Completed research review — owner-approved P01 phase
 - **Research date:** 2026-12-21
 - **Objective:** Synthesize foundational and contemporary evidence across architecture, small models, code models, adaptation, alignment, stability and evaluation.
 - **Methodology:** Organized by theme; primary sources prioritized; all citations map to `REFERENCES.md`. Vendor-reported numbers are marked vendor and not treated as independent measurements.

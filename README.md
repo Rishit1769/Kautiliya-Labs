@@ -59,5 +59,10 @@ file must exist in the remote workspace for remote-side health checks.
 
 **KL-P00: APPROVED — COMPLETED — PUBLISHED**
 
-Only KL-P00 is authorized. Future phases (P01–P15) are not yet defined or
-approved. Do not begin P01.
+**KL-P01: APPROVED — COMPLETED** — owner-approved research phase; closure
+prepared locally and published only from the MacBook via `main` and tag
+`kl-p01-complete` after verification. See `research/P01/README.md` and
+`docs/DECISIONS.md` (P01-D01–D06).
+
+**KL-P02: NOT STARTED — AWAITING EXECUTION AUTHORIZATION.** Future phases
+beyond P02 are not yet defined. Do not begin P02 or later phases.

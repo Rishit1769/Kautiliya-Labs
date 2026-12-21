@@ -2,7 +2,7 @@
 
 - **Document ID:** KL-P01-DM
 - **Version:** 1.0
-- **Status:** PROPOSED — AWAITING OWNER APPROVAL (none approved)
+- **Status:** OWNER-APPROVED DECISIONS (2026-12-21) — amendments recorded
 - **Research date:** 2026-12-21
 - **Objective:** Transparent weighted comparison and structured proposed decisions per P01 protocol.
 - **Methodology:** Criteria/weights/1–5 subjective scores are explicitly judgments based on evidence in P01 docs/`REFERENCES.md`; sensitivity notes included. Not scientific measurements.
@@ -54,45 +54,110 @@ DPO/RLVR defer; RLHF reject. Sensitivity: if memory were constrained below 8 GB,
 QLoRA would become primary; here ~79 GiB available favors BF16 LoRA for stability
 and simplicity, subject to kernel validation.
 
-## C. Proposed research decisions (PROPOSED — AWAITING OWNER APPROVAL)
+## C. Owner-approved research decisions (2026-12-21)
 
-### P01-D01 — Base-model shortlist
+All six decisions below were explicitly approved by the project owner with the
+recorded amendments. Approval authorizes registration and P01 closure only; it
+does not authorize P02 execution, training, downloads or installations.
+
+### P01-D01 — Candidate shortlist with base/instruct comparison
+- **Status:** APPROVED WITH AMENDMENTS.
 - **Problem:** Which open-weight model(s) should be evaluated for code specialization?
-- **Options:** See weighted matrix above.
-- **Evidence:** R15–R25; model cards; license/context/size data.
-- **Advantages of recommendation:** Qwen2.5-Coder-1.5B directly targets code, fits size, Apache-2.0, strong tooling; Qwen3-1.7B/Yi-Coder diversify alternatives.
-- **Disadvantages/risks:** Vendor benchmark bias; older base for Qwen2.5-Coder; Qwen3-1.7B actual size >2B; ARM64 compatibility unverified.
-- **Recommendation:** Shortlist Qwen2.5-Coder-1.5B-Instruct (#1), Qwen3-1.7B (#2), Yi-Coder-1.5B-Chat (#3); evaluate SmolLM3-3B/Qwen3.5-2B as conditional references.
-- **Confidence:** Medium. **Required validation:** P02 base-model benchmark on EvalPlus + private suite + compatibility smoke test. **Approval:** PROPOSED — AWAITING OWNER APPROVAL.
+- **Options:** Weighted matrix in section A (judgment scores, not measurements).
+- **Approved:** Retain researched shortlist; evaluate relevant pretrained base
+  and instruction-tuned variants; include Qwen2.5-Coder-1.5B base and instruct
+  variants in the candidate evaluation plan; compare candidates with a
+  standardized evaluation framework; defer final foundation-model selection
+  until baseline measurements are available.
+- **Restrictions:** No model finalized during P01; literature rankings are not
+  measured performance; models above the preferred parameter limit require
+  separate justification and owner approval before becoming primary candidates.
+- **Confidence:** Medium (research judgment). **Required validation:** P02 Gate C
+  standardized baseline measurements. **Approval:** OWNER-APPROVED WITH AMENDMENTS 2026-12-21.
 
-### P01-D02 — Primary training methodology
-- **Problem:** Which adaptation method maximizes evidence-based benefit per risk/cost?
-- **Options:** LoRA, QLoRA, DoRA, full SFT, others (matrix B).
-- **Evidence:** R7–R14; P00 hardware envelope.
-- **Advantages/risks of LoRA:** low memory/forgetting risk, mature tooling; potential underfitting vs full SFT; adapter rank/LR unknown.
-- **Recommendation:** LoRA SFT primary; DoRA secondary; QLoRA fallback; full SFT control.
-- **Confidence:** Medium-high. **Required validation:** controlled LoRA vs base; kernel/memory/throughput validation. **Approval:** PROPOSED.
+### P01-D02 — BF16 LoRA primary methodology
+- **Status:** APPROVED.
+- **Problem:** Which adaptation methodology should be primary?
+- **Options:** Methods compared in section B and `TRAINING_METHODOLOGIES.md`.
+- **Approved:** BF16 LoRA supervised fine-tuning as primary candidate
+  methodology with frozen pretrained foundation weights; controlled ablations
+  for LoRA rank, target modules, learning rate and other consequential
+  hyperparameters; unmodified foundation model as mandatory experimental
+  control; DoRA or rank-stabilized LoRA as secondary candidates; QLoRA as
+  conditional fallback after compatibility validation; full-parameter SFT as
+  optional comparison only if separately justified and authorized.
+- **Deferred:** Continued pretraining, knowledge distillation, DPO, RLVR/GRPO,
+  multi-stage training curricula.
+- **Authorization:** Approves methodology direction only, not execution of training.
+- **Confidence:** Medium-high (evidence-based). **Required validation:** P02 Gate A
+  compatibility and controlled ablations before any training authorization. **Approval:** OWNER-APPROVED 2026-12-21.
 
-### P01-D03 — Dataset sourcing and decontamination
-- **Problem:** Which data sources and pipeline can safely improve code capability without leakage/license risk?
-- **Options:** Magicoder OSS-Instruct-75K, CodeFeedback-Filtered-Instruction, custom synthetic, APPS/CodeContests subsets, The Stack v2 continued pretraining.
-- **Evidence:** R35–R39; synthetic provenance caveats.
-- **Recommendation:** License/provenance audit + custom/curated mixture from Magicoder/CodeFeedback + generated execution-verified tasks; strict decontamination; no The Stack v2/continued pretraining initially.
-- **Risks:** Teacher terms, synthetic bias, contamination. **Confidence:** Medium. **Required validation:** legal/provenance audit, decontamination report, small pilot. **Approval:** PROPOSED.
+### P01-D03 — License-audited dataset strategy
+- **Status:** APPROVED WITH AMENDMENTS.
+- **Problem:** Which data sources, licensing controls and quality pipeline are acceptable?
+- **Options:** Dataset comparison in `DATASET_RESEARCH.md` / `DATASET_COMPARISON.csv`.
+- **Approved:** High-quality curated code and instruction data; execution-verified
+  examples where applicable; programming-language and task diversity;
+  deduplication and near-duplicate detection; public and private benchmark
+  decontamination; general capability retention data; dataset provenance tracking.
+- **Mandatory conditions:** Audit dataset-level licenses; audit underlying
+  source-code licenses and provenance; review synthetic-data teacher-model terms
+  and usage restrictions; track redistribution and derivative-use restrictions;
+  exclude data with unresolved legal or provenance concerns from approved
+  training mixtures; maintain reproducible dataset manifests and revision
+  identifiers; keep private evaluation data isolated from training pipelines.
+- **Note:** ~20% retention mixture remains an experimental hypothesis; no
+  dataset downloads/processing during P01 closure.
+- **Confidence:** Medium. **Required validation:** P02 Gate D audits/decontamination/QC. **Approval:** OWNER-APPROVED WITH AMENDMENTS 2026-12-21.
 
-### P01-D04 — Evaluation framework and acceptance thresholds
-- **Problem:** How to measure improvement and retention credibly?
-- **Options:** single benchmark vs multi-tier framework; metrics pass@1 vs pass@k.
-- **Recommendation:** adopt multi-tier framework in `EVALUATION_RESEARCH.md`; proposed provisional gates ≥5 pp private-suite pass@1 improvement and ≤2 pp retention drop (owner must approve/adjust).
-- **Confidence:** Medium. **Required validation:** pilot variance/CIs, private suite design, contamination audit. **Approval:** PROPOSED.
+### P01-D04 — Evaluation framework with stricter acceptance gates
+- **Status:** APPROVED WITH AMENDMENTS.
+- **Problem:** How to measure improvements/retention credibly without leaderboard overfitting?
+- **Options:** Multi-tier framework in `EVALUATION_RESEARCH.md`.
+- **Approved:** Retain four tiers — A public benchmarks, B private held-out
+  practical tasks, C general capability/instruction retention, D computational efficiency.
+- **Mandatory amendments:** (1) pin model revisions, prompts, tokenizers,
+  generation settings and benchmark versions; (2) establish reproducible
+  foundation-model baselines; (3) paired base-versus-candidate comparisons where
+  appropriate; (4) confidence intervals/statistical uncertainty; (5) define
+  statistical tests and significance criteria before evaluating trained
+  candidates; (6) report per-benchmark/task-category results; (7) prevent
+  aggregates concealing per-suite regressions; (8) explicit per-suite regression
+  limits; (9) separate development validation, model selection and final
+  held-out testing; (10) prevent repeated optimization against final private
+  test suite; (11) record benchmark contamination checks; (12) require
+  reproducibility of material improvements.
+- **Provisional targets:** ≥5 pp private practical pass@1 improvement and ≤2 pp
+  aggregate general retention degradation — provisional research targets, not
+  standalone release gates. Final per-suite thresholds, statistical procedures,
+  sample sizes and release criteria require separate proposal/owner approval
+  before fine-tuning; no additional thresholds invented.
+- **Confidence:** Medium. **Required validation:** P02 Gate B harness/private
+  suite design, variance/power analysis, approved thresholds. **Approval:** OWNER-APPROVED WITH AMENDMENTS 2026-12-21.
 
-### P01-D05 — Target parameter size
-- **Problem:** Is ~1.5B (max 2B) optimal?
-- **Evidence:** P01 literature/model landscape; no measured Kautiliya performance comparisons.
-- **Recommendation:** Keep 1.5B as primary target for initial experiments; treat 2B as soft ceiling; retain 3B only as reference until measured evidence shows otherwise.
-- **Confidence:** Medium-low (untested). **Required validation:** P02 base benchmark comparison across 0.5B/1.5B/2B/3B (no training required initially). **Approval:** PROPOSED.
+### P01-D05 — Preferred model size constraint
+- **Status:** APPROVED.
+- **Approved:** Primary target approximately 1.5B parameters; preferred upper
+  limit 2B; larger models may be investigated as comparison references; final
+  candidate selection must consider measured performance, computational
+  requirements, inference efficiency and licensing. Larger models require
+  separate owner approval before becoming primary candidates; do not silently relax.
+- **Confidence:** Medium (research rationale; empirical optimality untested).
+  **Required validation:** P02 Gate C baseline comparisons across sizes. **Approval:** OWNER-APPROVED 2026-12-21.
 
-### P01-D06 — P02 scope
-- **Problem:** What should follow P01?
-- **Recommendation:** P02 = approved environment compatibility validation + evaluation harness + baseline scoring + dataset license/decontamination preparation, before any fine-tuning; no P02 start until owner approves.
-- **Confidence:** Medium-high. **Approval:** PROPOSED — AWAITING OWNER APPROVAL.
+### P01-D06 — Sequential P02 validation scope
+- **Status:** APPROVED WITH AMENDMENTS — planning direction only; **P02 NOT STARTED/NOT AUTHORIZED**.
+- **Approved planning gates:** Gate A Environment compatibility (GB10 resource
+  availability, isolated reproducible ML environment, approved ARM64/CUDA/PyTorch
+  dependencies, model loading/inference capability). Gate B Evaluation
+  infrastructure (approved harness, secure execution isolation, pinned
+  benchmark revisions/configs, private held-out controls). Gate C Candidate
+  baseline evaluation (base + instruction-tuned candidates, coding/retention/
+  efficiency results, consistent conditions, propose final selection). Gate D
+  Dataset feasibility and preparation planning (license/provenance audits,
+  decontamination validation, preparation/QC procedures). Gate E Readiness
+  review (consolidate findings, report blockers, request owner approval for
+  subsequent development).
+- **Authorization:** Approval of scope does not authorize starting P02 or
+  executing any gate during P01 closure.
+- **Approval:** OWNER-APPROVED WITH AMENDMENTS 2026-12-21.
