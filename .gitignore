@@ -1,0 +1,81 @@
+# Kautiliya Labs — repository ignore policy
+# Tracked: source, docs, config templates, infra scripts, tests, dataset
+# manifests, sanitized reports, experiment metadata. Everything else is local.
+
+# --- Local configuration, private audits and private records ---
+configs/local.env
+configs/*.local.env
+configs/private/
+docs/infrastructure/private/
+*.private.md
+*.private.json
+private/
+*.bundle
+
+# --- Secrets and credentials ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+id_rsa*
+id_ed25519*
+id_ecdsa*
+id_dsa*
+.ssh/
+.aws/
+.credentials
+.netrc
+
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# --- Datasets: only manifests are tracked ---
+datasets/raw/*
+!datasets/raw/.gitkeep
+datasets/processed/*
+!datasets/processed/.gitkeep
+!datasets/manifests/.gitkeep
+
+# --- Model artifacts: never tracked ---
+models/base/*
+!models/base/.gitkeep
+models/checkpoints/*
+!models/checkpoints/.gitkeep
+models/exports/*
+!models/exports/.gitkeep
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.gguf
+*.ggml
+*.onnx
+*.bin
+
+# --- Experiment directories: only metadata and notes are tracked ---
+experiments/*
+!experiments/.gitkeep
+!experiments/*/
+experiments/*/*
+!experiments/*/metadata.json
+!experiments/*/README.md
+
+# --- Runtime state, logs, temporary files ---
+runs/*
+!runs/.gitkeep
+logs/*
+!logs/.gitkeep
+*.log
+*.tmp
+*.swp
+.DS_Store
