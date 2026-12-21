@@ -1,0 +1,116 @@
+# Decisions Log
+
+Decisions recorded during KL-P00. Future phases should append here.
+
+## D-001 — SSH jump architecture
+
+- **Decision:** Use `ProxyJump` in `~/.ssh/config` for the remote workspace alias;
+  keep host-key checking strict; use ControlMaster socket multiplexing
+  (`~/.ssh/cm/`) with `ControlPersist 8h`.
+- **Why:** Single-command access from MacBook to the remote GPU workspace through
+  the staging VM, persistent non-interactive command execution for OpenCode, no
+  password storage.
+- **Trade-off:** If the 8-hour master expires or the network drops, the owner must
+  re-authenticate interactively with `./scripts/infra/connect.sh`.
+- **Sensitive details:** Hostnames, IP addresses, usernames and host-key material
+  are intentionally not recorded in this public repository. Local SSH state is
+  backed up privately.
+
+## D-002 — Bootstrap remote history with a Git bundle
+
+- **Decision:** Transfer `main` via `git bundle create … main`, then
+  `git init` + `git fetch <bundle> refs/heads/main:refs/heads/main`.
+- **Why:** Preserves shared ancestry with the MacBook repository without copying
+  GitHub credentials. Plain `git clone <bundle>` produced an unborn HEAD warning,
+  so explicit `init` + `fetch` was used.
+
+## D-003 — P00 work on `phase/P00`, `main` untouched until approval
+
+- **Decision:** Commit P00 deliverables on `phase/P00`; integrate to `main` only
+  after explicit owner approval.
+- **Why:** `main` is the approved stable branch. No automatic or force pushes.
+
+## D-004 — Persistent jobs via detached tmux + metadata files
+
+- **Decision:** One tmux session per job (`kl-<job_id>`), generated `run.sh` per
+  job, key=value metadata under `runs/jobs/<job_id>/`.
+- **Why:** tmux is pre-installed; jobs survive SSH disconnection; exact session
+  names allow safe stop of only project-owned jobs. Metadata is sanitized for
+  token/password patterns.
+
+## D-005 — Synchronization scope and safety
+
+- **Decision:** rsync over SSH with `--exclude-from=scripts/sync/exclude.txt`,
+  no `--delete`, content-checksummed dry-run preview first, explicit
+  `--yes`/interactive `APPROVE`, local conflict detection (exit 3), SHA-256
+  manifest. Timestamp-only differences on Git-synced files are filtered.
+- **Deviation:** `experiments/` is excluded from rsync by default. Approved
+  experiment metadata is transferred via Git instead, so raw experiment outputs
+  cannot leak through sync.
+
+## D-006 — Git bundle transport and branch strategy
+
+- **Decision:** `fetch-remote.sh` exports only a named branch into a temporary
+  bundle, fetches to `refs/remotes/gb10/<branch>`, detects unrelated histories
+  (exit 2) and divergence (exit 3). Integration is fast-forward only and requires
+  `--yes`; no automatic merge, no push.
+- **Branch strategy:** `main` stable; `dev` active development; `experiment/*`
+  for isolated experiments; `phase/*` for phase deliverables (P00 uses
+  `phase/P00`).
+
+## D-007 — Python environment
+
+- **Decision:** Create `<remote-workspace>/.venv` using the system Python 3.12
+  (`python3 -m venv .venv`); install nothing.
+- **Why:** Lightweight user-local environment available for future approved
+  dependency installation. It is ignored by Git and excluded from sync.
+- **Note:** ML frameworks were not installed during P00 (owner approval required).
+
+## D-008 — Documentation layout
+
+- **Decision:** Use `docs/ARCHITECTURE.md`, `docs/DECISIONS.md`, etc. and
+  `docs/infrastructure/*.md` and `docs/phases/P00/*`. The illustrative tree's
+  `docs/architecture/`, `docs/decisions/` subdirectories were replaced by these
+  required deliverable paths; `docs/decisions/.gitkeep` remains for future use.
+
+## D-009 — Shared shell/config libraries
+
+- **Decision:** Add `scripts/lib/` (`common.sh`, `config.sh`) and `scripts/git/`.
+- **Why:** Shared quoting/configuration/validation avoids duplicated risky code
+  and keeps environment-specific values out of tracked scripts.
+
+## D-010 — Interactive authentication only
+
+- **Decision:** No passwords in SSH config, scripts, or repository. ControlMaster
+  sessions require owner interactive authentication on refresh via `connect.sh`.
+  No private keys were copied; no `authorized_keys` changed.
+
+## D-011 — Sanitized public history and configuration externalization
+
+- **Decision:** Retain the public GitHub repository and remove all private
+  infrastructure metadata before publication. Unpublished P00 history was
+  rewritten from the published baseline `914a1db`; the published baseline commit
+  was not modified and no force-push occurred.
+- **Configuration:** Infrastructure-specific values moved to ignored
+  `configs/local.env`; a placeholder template `configs/kautiliya.env.example`
+  is tracked. Scripts validate required keys, reject placeholders/relative paths,
+  and allow environment overrides. Remote health checks validate configured
+  expected username and hostname rather than hardcoded values.
+- **Private preservation:** Original detailed audit and original P00 history
+  bundle backups are stored privately outside the repository with restrictive
+  permissions and are excluded from Git and rsync. Private records retain the
+  original commit identifiers and backup locations.
+- **Exclusions:** `.gitignore` and `scripts/sync/exclude.txt` exclude local
+  configuration, private configs, private audits/reports, and bundle backups.
+- **Verification:** Automated public-history sanitization, configuration loading,
+  validation, missing-config, hostname-parameterization, and private-exclusion
+  tests run in `tests/infra/verify_config_and_privacy.sh`; publication proceeds
+  only if every check passes.
+
+## D-012 — Formal P00 closure
+
+- **Decision:** With owner approval, integrate the sanitized `phase/P00` into
+  `main` via fast-forward only, tag the closure commit `kl-p00-complete`
+  (annotated), and push only `main` and that tag from the MacBook.
+- **Why:** Preserves shared history, keeps the P00 branch, and publishes exactly
+  the reviewed references without publishing private backup refs.
