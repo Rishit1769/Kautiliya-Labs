@@ -31,7 +31,8 @@ Milestone completion: 10/10 verified. Owner approval received. Sanitized
 - `tests/infra/verify_sync.sh` — 25 passed, 0 failed
 - `tests/infra/verify_git_workflow.sh` — 15 passed, 0 failed
 - `tests/infra/verify_config_and_privacy.sh` — 22 passed, 0 failed
-- `tests/infra/verify_end_to_end.sh` — all 5 suites PASS, hygiene 2/2 PASS
+- `tests/infra/verify_kl_sec_001.sh` — 11 passed, 0 failed
+- `tests/infra/verify_end_to_end.sh` — all 6 suites PASS, hygiene 2/2 PASS
 
 Detailed evidence and commands: `docs/phases/P00/TEST_REPORT.md`.
 
@@ -131,6 +132,23 @@ Detailed evidence and commands: `docs/phases/P00/TEST_REPORT.md`.
 - Final public history scan across tracked files, commit metadata/messages and
   all historical blobs: 0 sensitive hits. No original backup refs/branches
   published; only `main` and annotated tag `kl-p00-complete` pushed.
+
+## Post-closure policy registration — KL-SEC-001
+
+- Registered permanent non-negotiable policy **KL-SEC-001** in `AGENTS.md`,
+  `docs/DECISIONS.md` (D-013), `docs/infrastructure/SECURITY_POLICY.md`,
+  `SSH_SETUP.md`, `GIT_WORKFLOW.md`, `STORAGE_POLICY.md`, `REMOTE_WORKFLOW.md`,
+  `TROUBLESHOOTING.md`, and `ARCHITECTURE.md`.
+- Policy: never authenticate personal GitHub accounts on GB10; never transfer
+  PATs, private SSH keys, GitHub CLI credentials/credential stores to GB10;
+  SSH agent forwarding permanently disabled for project connections
+  (`ForwardAgent no` in aliases; `-o ForwardAgent=no` in scripts); all GitHub
+  authentication/publication exclusively on MacBook; applies to all current and
+  future phases/scripts/agents/workflows; compliance verified via
+  `tests/infra/verify_kl_sec_001.sh` during P00 closure and every subsequent
+  phase verification.
+- Hardened `~/.ssh/config` (backup kept privately) and project SSH helpers;
+  compliance suite passed 11/11 and E2E passed all 6 suites.
 
 ## Open blockers / approvals
 

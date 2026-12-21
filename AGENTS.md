@@ -2,6 +2,29 @@
 
 These instructions apply to OpenCode and any contributor working in this repository.
 
+## KL-SEC-001 — Permanent non-negotiable security policy
+
+This policy applies to **all current and future phases, scripts, agents and
+automated workflows** and cannot be waived or overridden.
+
+- **Never authenticate personal GitHub accounts on GB10.** No GitHub login,
+  device/browser auth, credential entry or `gh auth login` on the GB10 or in the
+  remote workspace.
+- **Never transfer** personal access tokens, OAuth tokens, private SSH keys,
+  GitHub CLI credentials or credential stores (`~/.config/gh/`,
+  `~/.git-credentials`, `~/.netrc`, keychains, agent sockets) to GB10.
+- **SSH agent forwarding is permanently disabled** for project connections:
+  project host aliases set `ForwardAgent no`; project scripts pass
+  `-o ForwardAgent=no`; remote `SSH_AUTH_SOCK` must be unset.
+- **All GitHub authentication and publication occurs exclusively on the
+  MacBook.** The remote workspace has no GitHub remote and never pushes.
+- **Verify compliance during P00 closure and every subsequent phase
+  verification** by running `bash tests/infra/verify_kl_sec_001.sh` (also part of
+  `verify_end_to_end.sh`). Any failure blocks publication and phase completion;
+  stop and report to the owner.
+- Full canonical policy: `docs/infrastructure/SECURITY_POLICY.md`; decision
+  record: D-013 in `docs/DECISIONS.md`.
+
 ## Remote-first rule
 
 - The **configured remote GPU workspace** is the authoritative active development

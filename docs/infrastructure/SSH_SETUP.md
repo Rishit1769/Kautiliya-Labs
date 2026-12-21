@@ -27,6 +27,17 @@ Both aliases in `~/.ssh/config` specify:
 
 The remote alias additionally has `ProxyJump <staging-alias>`.
 
+### KL-SEC-001 — No SSH agent forwarding
+
+Both project host aliases explicitly set `ForwardAgent no`, and project SSH
+helpers/scripts pass `-o ForwardAgent=no` (common SSH helper, connect, attach,
+sync, git bundle transfer). SSH agent forwarding is permanently disabled for the
+project connections; remote `SSH_AUTH_SOCK` must be unset. Never enable agent
+forwarding or transfer private SSH keys/credential stores/agent sockets to the
+jump host or remote workspace. Verify with `verify_kl_sec_001.sh` (required in
+P00 closure and every subsequent phase verification). See
+`SECURITY_POLICY.md` and `DECISIONS.md` D-013.
+
 ### Host keys and backups
 
 - Host keys are verified and stored in local `~/.ssh/known_hosts`; host-key
@@ -39,6 +50,10 @@ The remote alias additionally has `ProxyJump <staging-alias>`.
 
 - No passwords are stored in `~/.ssh/config`, scripts, repository, logs, or
   metadata.
+- **KL-SEC-001:** SSH agent forwarding is disabled (`ForwardAgent no`,
+  `-o ForwardAgent=no`); never transfer private SSH keys, GitHub credentials,
+  PATs, credential stores or agent sockets to the jump host or remote workspace.
+  All GitHub authentication/publication happens exclusively on the MacBook.
 - Local key auth is attempted first; if not authorized, the owner completes
   authentication interactively via `./scripts/infra/connect.sh`.
 - A persistent ControlMaster session is used for non-interactive commands

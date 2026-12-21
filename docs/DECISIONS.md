@@ -114,3 +114,23 @@ Decisions recorded during KL-P00. Future phases should append here.
   (annotated), and push only `main` and that tag from the MacBook.
 - **Why:** Preserves shared history, keeps the P00 branch, and publishes exactly
   the reviewed references without publishing private backup refs.
+
+## D-013 — KL-SEC-001: Permanent GitHub authentication isolation and no agent forwarding
+
+- **Status:** PERMANENT — NON-NEGOTIABLE. Applies to all current and future
+  phases, scripts, agents, contributors and automated workflows; cannot be waived
+  or overridden.
+- **Decision:**
+  - Never authenticate personal GitHub accounts on the GB10.
+  - Never transfer personal access tokens, OAuth tokens, private SSH keys,
+    GitHub CLI credentials/configuration or credential stores to the GB10.
+  - Disable SSH agent forwarding for all project connections: host aliases use
+    `ForwardAgent no`; scripts pass `-o ForwardAgent=no`; remote
+    `SSH_AUTH_SOCK` must be unset.
+  - All GitHub authentication and publication must occur exclusively on the
+    MacBook. The remote workspace has no GitHub remote and never pushes.
+- **Enforcement:** `bash tests/infra/verify_kl_sec_001.sh` (also invoked by
+  `verify_end_to_end.sh`) must pass during P00 closure and every subsequent
+  phase verification. Any violation blocks publication/phase completion and must
+  be stopped and reported to the owner.
+- **Canonical reference:** `docs/infrastructure/SECURITY_POLICY.md`.

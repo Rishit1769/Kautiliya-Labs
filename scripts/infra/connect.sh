@@ -18,7 +18,7 @@ ensure_master() {
     return 0
   fi
   info "Authenticating to $host (interactive)..."
-  ssh -fN -o ConnectTimeout=20 "$host" || die "failed to establish master session for $host"
+  ssh -fN -o ConnectTimeout=20 -o ForwardAgent=no "$host" || die "failed to establish master session for $host"
   if ! ssh -O check "$host" >/dev/null 2>&1; then
     die "master session did not start for $host"
   fi

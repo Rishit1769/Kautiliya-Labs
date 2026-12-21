@@ -34,7 +34,7 @@ remote_bundle="$(ssh_batch "$KL_REMOTE_HOST" "mktemp /tmp/kl-bundle.XXXXXX")" ||
 ssh_batch "$KL_REMOTE_HOST" \
   "git -C $(shq "$KL_REMOTE_DIR") bundle create $(shq "$remote_bundle") refs/heads/$(printf '%s' "$branch")" >/dev/null \
   || die "remote branch not found or bundle creation failed: $branch"
-scp -q -o BatchMode=yes -o ConnectTimeout=15 "$KL_REMOTE_HOST:$remote_bundle" "$tmpdir/remote.bundle" \
+scp -q -o BatchMode=yes -o ForwardAgent=no -o ConnectTimeout=15 "$KL_REMOTE_HOST:$remote_bundle" "$tmpdir/remote.bundle" \
   || die "failed to download remote bundle"
 
 git -C "$LOCAL_REPO" fetch -q "$tmpdir/remote.bundle" "refs/heads/$branch:refs/remotes/gb10/$branch" \

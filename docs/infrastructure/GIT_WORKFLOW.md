@@ -14,6 +14,20 @@ transferred to the MacBook `phase/P00` branch via Git bundles. On owner approval
 the sanitized `phase/P00` was fast-forwarded into `main`, annotated tag
 `kl-p00-complete` was created, and only `main` + tag were pushed to GitHub.
 
+## KL-SEC-001 — GitHub authentication boundary (permanent, non-negotiable)
+
+- **Never authenticate personal GitHub accounts on the remote workspace.**
+- **Never transfer** personal access tokens, OAuth tokens, private SSH keys,
+  GitHub CLI credentials/config, `.git-credentials`, `.netrc`, keychains or agent
+  sockets to the remote workspace.
+- **SSH agent forwarding is disabled** (`ForwardAgent no`, `-o ForwardAgent=no`).
+- **All GitHub authentication and publication occurs exclusively on the
+  MacBook.** The remote workspace has no GitHub remote and never runs `git push`.
+- Applies to all current and future phases/scripts/agents/workflows; verify with
+  `tests/infra/verify_kl_sec_001.sh` during P00 closure and every subsequent
+  phase verification. Any failure blocks publication. Canonical policy:
+  `docs/infrastructure/SECURITY_POLICY.md` (decision D-013).
+
 ## Repositories and identity
 
 - **MacBook:** local repository with `origin` pointing to the GitHub repository;

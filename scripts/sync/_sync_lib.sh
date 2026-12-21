@@ -6,7 +6,7 @@ REPO_ROOT="$(cd "$SYNC_DIR/../.." && pwd)"
 # shellcheck source=../lib/common.sh
 . "$SYNC_DIR/../lib/common.sh"
 
-SYNC_RSH="ssh -o BatchMode=yes -o ConnectTimeout=15"
+SYNC_RSH="ssh -o BatchMode=yes -o ForwardAgent=no -o ConnectTimeout=15"
 SYNC_EXCLUDES="$SYNC_DIR/exclude.txt"
 
 sync_validate_rel() {

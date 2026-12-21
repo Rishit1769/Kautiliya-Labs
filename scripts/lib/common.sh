@@ -41,5 +41,6 @@ repo_root_from_script_dir() {
 }
 
 ssh_batch() {
-  ssh -o BatchMode=yes -o ConnectTimeout="${KAUTILIYA_CONNECT_TIMEOUT:-15}" "$@"
+  # KL-SEC-001: SSH agent forwarding is permanently disabled for project connections.
+  ssh -o BatchMode=yes -o ForwardAgent=no -o ConnectTimeout="${KAUTILIYA_CONNECT_TIMEOUT:-15}" "$@"
 }

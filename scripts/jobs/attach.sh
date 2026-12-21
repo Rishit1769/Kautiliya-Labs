@@ -12,4 +12,4 @@ command -v tmux >/dev/null 2>&1 || true
 if ! ssh_batch "$KL_REMOTE_HOST" "tmux has-session -t 'kl-$id'" >/dev/null 2>&1; then
   die "no active tmux session for $id"
 fi
-exec ssh -t -o BatchMode=yes "$KL_REMOTE_HOST" "tmux attach-session -t 'kl-$id'"
+exec ssh -t -o BatchMode=yes -o ForwardAgent=no "$KL_REMOTE_HOST" "tmux attach-session -t 'kl-$id'"

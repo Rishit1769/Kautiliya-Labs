@@ -29,6 +29,17 @@ testing/overrides). The same `configs/local.env` must exist in the remote
 workspace for remote-side health checks. It is ignored by Git and excluded from
 rsync. Never commit or synchronize it.
 
+## Security policy compliance (KL-SEC-001)
+
+Before running remote operations or any phase verification, confirm KL-SEC-001:
+never authenticate personal GitHub accounts on the remote workspace; never
+transfer personal access tokens, private SSH keys, GitHub CLI credentials or
+credential stores to the remote workspace; SSH agent forwarding is disabled
+(`ForwardAgent no`, `-o ForwardAgent=no`); all GitHub authentication and
+publication happens exclusively on the MacBook. Run
+`bash tests/infra/verify_kl_sec_001.sh` (included in `verify_end_to_end.sh`).
+Canonical policy: `SECURITY_POLICY.md` (decision D-013).
+
 ## Components
 
 | Script | Purpose |

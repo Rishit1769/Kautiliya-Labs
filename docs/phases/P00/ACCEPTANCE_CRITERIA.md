@@ -21,4 +21,5 @@ Status: **APPROVED — COMPLETED — PUBLISHED**
 - Credentials never written to repository, config, logs, or metadata; no private keys copied.
 - Strict host-key verification preserved; no force pushes; baseline history untouched.
 - Private infrastructure metadata removed from all unpublished commits/files before publication; local config ignored and excluded; private backups/audit outside repo and unpublished.
+- KL-SEC-001 permanent policy registered and verified: no GitHub authentication/credentials on GB10; SSH agent forwarding disabled (`ForwardAgent no`, `-o ForwardAgent=no`); all GitHub auth/publication exclusively on MacBook; compliance check `verify_kl_sec_001.sh` required in P00 closure and every subsequent phase verification.
 - Only sanitized `main` and annotated tag `kl-p00-complete` published; `phase/P00` retained; P01 not started.

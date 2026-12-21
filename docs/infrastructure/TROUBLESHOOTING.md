@@ -105,6 +105,16 @@ Check `nvidia-smi`, `free -h`, `df -h` before heavy work. Unified memory means
 `nvidia-smi` total is N/A and available memory is dynamic. Never terminate other
 users' processes; require owner approval for installations or system changes.
 
+## KL-SEC-001 compliance failures
+
+If `tests/infra/verify_kl_sec_001.sh` fails, publication and phase verification
+are blocked. Check: `ForwardAgent no` in project SSH aliases and
+`-o ForwardAgent=no` in scripts; remote `SSH_AUTH_SOCK` unset; no GitHub remote,
+GitHub CLI credential config, `.git-credentials`, `.netrc` or token environment
+variables on the remote workspace; policy registered in `AGENTS.md`,
+`docs/DECISIONS.md`, `docs/infrastructure/SECURITY_POLICY.md` and guides. Stop
+and report any violation to the owner. Full policy: `SECURITY_POLICY.md`.
+
 ## Publication security check failures
 
 Run `bash tests/infra/verify_end_to_end.sh`. If public history sanitization or

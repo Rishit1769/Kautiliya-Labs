@@ -50,6 +50,7 @@ file must exist in the remote workspace for remote-side health checks.
 | `docs/infrastructure/GIT_WORKFLOW.md` | Git bundle transfer and branch policy |
 | `docs/infrastructure/STORAGE_POLICY.md` | What is tracked, ignored, and synced |
 | `docs/infrastructure/GB10_AUDIT.md` | Sanitized public GB10 capability audit |
+| `docs/infrastructure/SECURITY_POLICY.md` | KL-SEC-001 permanent security policy |
 | `docs/infrastructure/TROUBLESHOOTING.md` | Recovery and failure handling |
 | `docs/PROGRESS.md` | Live milestone status table |
 | `docs/phases/P00/` | Plan, acceptance criteria, test report, completion report |

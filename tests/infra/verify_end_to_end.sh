@@ -7,7 +7,7 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 . "$REPO_ROOT/scripts/lib/common.sh"
 
 overall=0
-suites="verify_remote_exec.sh verify_jobs.sh verify_sync.sh verify_git_workflow.sh verify_config_and_privacy.sh"
+suites="verify_remote_exec.sh verify_jobs.sh verify_sync.sh verify_git_workflow.sh verify_config_and_privacy.sh verify_kl_sec_001.sh"
 for s in $suites; do
   printf '\n================ %s ================\n' "$s"
   if bash "$SCRIPT_DIR/$s"; then

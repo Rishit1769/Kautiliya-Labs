@@ -69,9 +69,12 @@ infrastructure details from entering the public repository.
 - **Git history transport**: credential-free Git bundles created on the remote
   workspace, fetched into `refs/remotes/gb10/<branch>` on the MacBook;
   fast-forward-only integration after explicit `--yes`.
-- **Privacy controls**: ignored local configuration, ignored private audit/report
-  paths, excluded bundle backups, sanitized public history, and automated
-  configuration/privacy regression tests (`tests/infra/verify_config_and_privacy.sh`).
+- **Privacy and authentication controls**: ignored local configuration, ignored
+  private audit/report paths, excluded bundle backups, sanitized public history,
+  permanent KL-SEC-001 policy (no GitHub authentication/credentials on remote
+  workspace; SSH agent forwarding disabled; GitHub authentication and publication
+  only on MacBook), and automated configuration/privacy/security compliance tests
+  (`tests/infra/verify_config_and_privacy.sh`, `tests/infra/verify_kl_sec_001.sh`).
 - **Documentation**: this file, `AGENTS.md`, infrastructure guides, P00 phase docs.
 
 ## Technology choices

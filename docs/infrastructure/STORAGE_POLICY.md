@@ -46,6 +46,11 @@ Excluded: everything listed above plus `experiments/`, `.git/`, `.venv/`,
 - Local actual configuration (`configs/local.env`, mode `600`) lives inside each
   workspace but is ignored by Git and excluded from sync.
 - Backup bundles and backup references must never be pushed or published.
+- **KL-SEC-001:** Never store GitHub credentials, personal access tokens, private
+  SSH keys, GitHub CLI credential stores or agent sockets on the remote
+  workspace. All GitHub authentication/publication stays on the MacBook; SSH
+  agent forwarding is disabled for project connections. Verify with
+  `tests/infra/verify_kl_sec_001.sh`. See `SECURITY_POLICY.md`.
 
 ## Notes
 

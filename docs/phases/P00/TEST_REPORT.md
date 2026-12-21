@@ -17,6 +17,7 @@ bash tests/infra/verify_jobs.sh
 bash tests/infra/verify_sync.sh
 bash tests/infra/verify_git_workflow.sh
 bash tests/infra/verify_config_and_privacy.sh
+bash tests/infra/verify_kl_sec_001.sh
 bash tests/infra/verify_end_to_end.sh
 ```
 
@@ -30,7 +31,8 @@ bash tests/infra/verify_end_to_end.sh
 | `verify_sync.sh` | 25 | 0 | PASS |
 | `verify_git_workflow.sh` | 15 | 0 | PASS |
 | `verify_config_and_privacy.sh` | 22 | 0 | PASS |
-| `verify_end_to_end.sh` | all 5 suites + 2 hygiene checks | 0 | PASS |
+| `verify_kl_sec_001.sh` | 11 | 0 | PASS |
+| `verify_end_to_end.sh` | all 6 suites + 2 hygiene checks | 0 | PASS |
 
 ## Component test coverage
 
@@ -95,6 +97,21 @@ remote workspace; no GitHub remote/push in remote/test repos.
 | Divergent Git history | PASS (exit 3, integration refused) |
 | Missing/invalid local configuration | PASS (exit 78, clear message) |
 | Wrong configured hostname/user | PASS (health check fails) |
+
+## KL-SEC-001 compliance verification (11/11)
+
+- Policy KL-SEC-001 registered in `AGENTS.md`, `docs/DECISIONS.md` (D-013) and
+  infrastructure documentation including `docs/infrastructure/SECURITY_POLICY.md`.
+- Required policy clauses verified present in AGENTS/DECISIONS/SECURITY_POLICY.
+- `ssh -G` reports `forwardagent no` for both configured project aliases.
+- Project SSH/SCP helpers explicitly pass `-o ForwardAgent=no`.
+- Remote command environment has `SSH_AUTH_SOCK` unset.
+- Remote workspace has zero Git remotes and no GitHub/Git credential stores,
+  token environment variables or credential helper.
+- GitHub remote configured only on MacBook; project scripts contain no GitHub
+  authentication or push commands; GitHub CLI authentication available on MacBook.
+- KL-SEC-001 compliance is required during P00 closure and every subsequent
+  phase verification via `tests/infra/verify_kl_sec_001.sh` (included in E2E).
 
 ## Security remediation verification
 

@@ -62,7 +62,7 @@ occurred.
 ## Verification results
 
 - All component suites passed: remote-exec 14/14, jobs 22/22, sync 25/25,
-  git workflow 15/15, config and privacy 22/22.
+  git workflow 15/15, config and privacy 22/22, KL-SEC-001 compliance 11/11.
 - End-to-end suite passed all 5 suites plus hygiene 2/2 (no leftover `kl-*`
   tmux sessions or remote test dirs).
 - Public history sanitization: baseline ancestry preserved, all tracked files,
@@ -74,6 +74,13 @@ occurred.
 
 ## Security and credential review
 
+- **KL-SEC-001 (permanent):** no personal GitHub authentication on GB10; no
+  PAT/private SSH key/gh CLI credential/credential-store transfer to GB10; SSH
+  agent forwarding disabled (`ForwardAgent no`, `-o ForwardAgent=no`); all GitHub
+  authentication and publication exclusively on MacBook; automated compliance
+  suite `verify_kl_sec_001.sh` required in P00 closure and every subsequent
+  phase verification. Canonical policy: `docs/infrastructure/SECURITY_POLICY.md`,
+  decision D-013.
 - No passwords/tokens/private keys in public repo, scripts, logs, metadata,
   manifests, or docs.
 - Job metadata redaction verified.
